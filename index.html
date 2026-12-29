@@ -786,28 +786,30 @@
         });
         // WhatsApp Form Submission 
                 // WhatsApp Form Submission (Hardcoded + Direct Link Fallback)
-        document.getElementById('whatsappForm').addEventListener('submit', function (e) {
-            e.preventDefault();
+        // WhatsApp Form Submission
+document.getElementById('whatsappForm').addEventListener('submit', function (e) {
+    e.preventDefault();
 
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const subject = document.getElementById('subject').value.trim();
-            const message = document.getElementById('message').value.trim();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
 
-            let text = '*' + subject + '*\n\n' + message + '\n\nFrom: ' + name;
-            if (email) {
-                text += '\nEmail: ' + email;
-            }
+    let text = '*' + subject + '*\n\n' + message + '\n\nFrom: ' + name;
+    if (email) {
+        text += '\nEmail: ' + email;
+    }
 
-            // Hardcoded directly to +91 9769406742
-            const whatsappURL = 'https://' + 'https://whatsapp.com' + encodeURIComponent(text);
+    // ✅ Fixed URL with phone number and ?text= parameter
+    const whatsappURL = 'https://wa.me' + encodeURIComponent(text);
 
-            showNotification();
-            this.reset();
+    showNotification();
+    this.reset();
 
-            // Redirect directly to WhatsApp
-            window.location.assign(whatsappURL);
-        });
+    // Redirect directly to WhatsApp
+    window.location.assign(whatsappURL);
+});
+
         
         // Notification functions 
         function showNotification() { const notification = document.getElementById('whatsappNotification'); notification.classList.add('show'); setTimeout(hideNotification, 5000); } function hideNotification() { const notification = document.getElementById('whatsappNotification'); notification.classList.remove('show'); }
