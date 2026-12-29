@@ -798,21 +798,25 @@
             // Format the message with all form data
             //let formattedMessage = `*${subject}*\n\n${message}\n\nFrom: ${name}`;
             //if (email) formattedMessage += `\nEmail: ${email}`;
-            let formattedMessage = '* ${ subject }*\n\n';
-            formattedMessage += '${ message } \n\n'; 
-            formattedMessage += 'From: ${ name }'; 
-            if (email) { formattedMessage += '\nEmail: ${ email }';
+            let formattedMessage = `*${subject}*\n\n${message}\n\nFrom: ${name}`;
+            if (email) {
+                formattedMessage += `\nEmail: ${email}`;
             }
+
             // Encode the message for URL 
             const encodedMessage = encodeURIComponent(formattedMessage);
-            // Create the WhatsApp URL with the fixed phone number 
-            const whatsappURL = 'https://wa.me/${phoneNumber}?text=${encodedMessage}'; 
-                // Open WhatsApp in a new tab 
-                window.open(whatsappURL, '_blank');
+
+            // Create the WhatsApp URL with the fixed phone number (using backticks ` `)
+            const whatsappURL = `https://whatsapp.com{phoneNumber}&text=${encodedMessage}`;
+
             // Show custom notification 
             showNotification();
+
             // Reset the form 
             this.reset();
+
+            // Open WhatsApp directly on mobile & desktop
+            window.location.href = whatsappURL;
         });
         // Notification functions 
         function showNotification() { const notification = document.getElementById('whatsappNotification'); notification.classList.add('show'); setTimeout(hideNotification, 5000); } function hideNotification() { const notification = document.getElementById('whatsappNotification'); notification.classList.remove('show'); }
