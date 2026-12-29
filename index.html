@@ -802,7 +802,7 @@ document.getElementById('whatsappForm').addEventListener('submit', function (e) 
 
     // ✅ Fixed URL with phone number and ?text= parameter
     const phoneNumber = '919769406742';
-    const whatsappURL = 'https://wa.me' + phoneNumber + '?text=' + encodeURIComponent(text);
+    const whatsappURL = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(text);
 
     showNotification();
     this.reset();
