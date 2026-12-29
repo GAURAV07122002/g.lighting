@@ -807,7 +807,9 @@
             const encodedMessage = encodeURIComponent(formattedMessage);
 
             // Create the WhatsApp URL with the fixed phone number (using backticks ` `)
-            const whatsappURL = `https://whatsapp.com{phoneNumber}&text=${encodedMessage}`;
+            //const whatsappURL = `https://whatsapp.com{phoneNumber}&text=${encodedMessage}`;
+            const whatsappURL = 'https://' + 'wa.me/' + phoneNumber + '?text=' + encodedMessage;
+            
 
             // Show custom notification 
             showNotification();
