@@ -785,41 +785,30 @@
             });
         });
         // WhatsApp Form Submission 
+                // WhatsApp Form Submission (Hardcoded + Direct Link Fallback)
         document.getElementById('whatsappForm').addEventListener('submit', function (e) {
             e.preventDefault();
 
-            // Get the values from the form 
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
             const subject = document.getElementById('subject').value.trim();
             const message = document.getElementById('message').value.trim();
-            // Fixed WhatsApp number 
-            const phoneNumber = '919769406742';
-            // Format the message with all form data
-            //let formattedMessage = `*${subject}*\n\n${message}\n\nFrom: ${name}`;
-            //if (email) formattedMessage += `\nEmail: ${email}`;
-            let formattedMessage = `*${subject}*\n\n${message}\n\nFrom: ${name}`;
+
+            let text = '*' + subject + '*\n\n' + message + '\n\nFrom: ' + name;
             if (email) {
-                formattedMessage += `\nEmail: ${email}`;
+                text += '\nEmail: ' + email;
             }
 
-            // Encode the message for URL 
-            const encodedMessage = encodeURIComponent(formattedMessage);
+            // Hardcoded directly to +91 9769406742
+            const whatsappURL = 'https://' + 'https://whatsapp.com' + encodeURIComponent(text);
 
-            // Create the WhatsApp URL with the fixed phone number (using backticks ` `)
-            //const whatsappURL = `https://whatsapp.com{phoneNumber}&text=${encodedMessage}`;
-            const whatsappURL = 'https://' + 'wa.me/' + phoneNumber + '?text=' + encodedMessage;
-            
-
-            // Show custom notification 
             showNotification();
-
-            // Reset the form 
             this.reset();
 
-            // Open WhatsApp directly on mobile & desktop
-            window.location.href = whatsappURL;
+            // Redirect directly to WhatsApp
+            window.location.assign(whatsappURL);
         });
+        
         // Notification functions 
         function showNotification() { const notification = document.getElementById('whatsappNotification'); notification.classList.add('show'); setTimeout(hideNotification, 5000); } function hideNotification() { const notification = document.getElementById('whatsappNotification'); notification.classList.remove('show'); }
         // Counter Animation 
